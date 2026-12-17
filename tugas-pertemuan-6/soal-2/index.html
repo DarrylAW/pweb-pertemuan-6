@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian Kode Pos Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="card">
+        <h1>Pencarian Kode Pos</h1>
+        <p class="subtitle">Pilih wilayah berjenjang untuk melihat kode pos dan daftar daerahnya.</p>
+
+        <div class="form-grid">
+            <div>
+                <label for="provinsi">Provinsi</label>
+                <select id="provinsi">
+                    <option value="">Pilih Provinsi</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="kabkota">Kabupaten / Kota</label>
+                <select id="kabkota" disabled>
+                    <option value="">Pilih Kabupaten / Kota</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="kecamatan">Kecamatan</label>
+                <select id="kecamatan" disabled>
+                    <option value="">Pilih Kecamatan</option>
+                </select>
+            </div>
+        </div>
+
+        <section id="hasil" class="hasil" aria-live="polite" hidden>
+            <div class="hasil-head">
+                <span class="hasil-label">Kode Pos</span>
+                <strong id="hasil-kode" class="hasil-kode"></strong>
+            </div>
+            <p id="hasil-wilayah" class="hasil-wilayah"></p>
+            <ul id="hasil-list" class="hasil-list"></ul>
+        </section>
+    </main>
+</body>
+</html>

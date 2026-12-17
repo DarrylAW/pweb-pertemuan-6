@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi Mahasiswa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="wrap">
+        <section class="card" aria-labelledby="form-title">
+            <h1 id="form-title">Form Registrasi</h1>
+            <p class="subtitle">Ketik nama untuk rekomendasi otomatis. NIM dan email divalidasi langsung saat mengetik.</p>
+
+            <form id="registrasi-form" novalidate>
+                <!-- Nama Mahasiswa + Autocomplete -->
+                <div class="field" id="field-nama">
+                    <label for="nama">Nama</label>
+                    <div class="autocomplete" id="autocomplete-nama">
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            class="control"
+                            placeholder="Contoh: ketik 'a', 'b', atau 'ra'..."
+                            autocomplete="off"
+                            role="combobox"
+                            aria-autocomplete="list"
+                            aria-expanded="false"
+                            aria-controls="nama-suggestions"
+                        >
+                        <ul id="nama-suggestions" class="suggestions" role="listbox" hidden></ul>
+                    </div>
+                    <small class="msg" id="msg-nama" aria-live="polite"></small>
+                </div>
+
+                <!-- NIM -->
+                <div class="field" id="field-nim">
+                    <label for="nim">NIM</label>
+                    <input
+                        type="text"
+                        id="nim"
+                        name="nim"
+                        class="control"
+                        inputmode="numeric"
+                        placeholder="Hanya angka, minimal 8 digit"
+                        autocomplete="off"
+                    >
+                    <small class="msg" id="msg-nim" aria-live="polite"></small>
+                </div>
+
+                <!-- Email -->
+                <div class="field" id="field-email">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="control"
+                        placeholder="contoh: budi@kampus.ac.id"
+                        autocomplete="off"
+                    >
+                    <small class="msg" id="msg-email" aria-live="polite"></small>
+                </div>
+
+                <!-- Mata Kuliah -->
+                <div class="field" id="field-matkul">
+                    <label for="matkul">Mata Kuliah</label>
+                    <select id="matkul" name="matkul" class="control control-select">
+                        <option value="">Pilih Mata Kuliah</option>
+                        <option value="Pemrograman Web">Pemrograman Web</option>
+                        <option value="Struktur Data">Struktur Data</option>
+                        <option value="Basis Data">Basis Data</option>
+                        <option value="Jaringan Komputer">Jaringan Komputer</option>
+                        <option value="Sistem Operasi">Sistem Operasi</option>
+                    </select>
+                    <small class="msg" id="msg-matkul" aria-live="polite"></small>
+                </div>
+
+                <!-- Dosen -->
+                <div class="field" id="field-dosen">
+                    <label for="dosen">Dosen</label>
+                    <select id="dosen" name="dosen" class="control control-select">
+                        <option value="">Pilih Dosen</option>
+                        <option value="Dr. Andi Wijaya, M.Kom.">Dr. Andi Wijaya, M.Kom.</option>
+                        <option value="Prof. Budi Hartono, Ph.D.">Prof. Budi Hartono, Ph.D.</option>
+                        <option value="Siti Rahmawati, S.Kom., M.T.">Siti Rahmawati, S.Kom., M.T.</option>
+                        <option value="Hendra Gunawan, M.Sc.">Hendra Gunawan, M.Sc.</option>
+                        <option value="Dewi Lestari, S.T., M.Kom.">Dewi Lestari, S.T., M.Kom.</option>
+                    </select>
+                    <small class="msg" id="msg-dosen" aria-live="polite"></small>
+                </div>
+
+                <!-- Status Submit -->
+                <div id="form-banner" class="banner" aria-live="polite" hidden></div>
+
+                <button type="submit" class="btn-submit">Daftar</button>
+            </form>
+        </section>
+
+        <a class="page-link" href="latihan.html">Buka demo validasi email terpisah (latihan.html) &rarr;</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,407 @@
+:root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --soft: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --ring: rgba(79, 70, 229, 0.14);
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #bbf7d0;
+    --ok-ring: rgba(21, 128, 61, 0.14);
+    --err: #dc2626;
+    --err-bg: #fef2f2;
+    --err-border: #fecaca;
+    --err-ring: rgba(220, 38, 38, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, #e0e7ff 0%, transparent 45%), var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 20px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.card {
+    width: 100%;
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px -24px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+h1 {
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.subtitle code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #334155;
+    word-break: break-all;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.control {
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    font-size: 0.93rem;
+    color: var(--text);
+    background-color: var(--soft);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.control::placeholder {
+    color: #94a3b8;
+}
+
+.control:hover {
+    border-color: #cbd5e1;
+}
+
+.control:focus {
+    outline: none;
+    background-color: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+.control-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* Status Valid & Invalid */
+.field.is-valid .control {
+    border-color: var(--ok);
+    background-color: var(--ok-bg);
+}
+
+.field.is-valid .control:focus {
+    box-shadow: 0 0 0 4px var(--ok-ring);
+}
+
+.field.is-invalid .control {
+    border-color: var(--err);
+    background-color: var(--err-bg);
+}
+
+.field.is-invalid .control:focus {
+    box-shadow: 0 0 0 4px var(--err-ring);
+}
+
+.msg {
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.msg:empty {
+    display: none;
+}
+
+.msg.ok {
+    color: var(--ok);
+}
+
+.msg.err {
+    color: var(--err);
+}
+
+/* Banner Submit */
+.banner {
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    animation: fadeIn 0.2s ease;
+}
+
+.banner.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+}
+
+.banner.err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err);
+}
+
+/* Tombol */
+.btn-submit {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.55);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-submit:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Autocomplete Nama */
+.autocomplete {
+    position: relative;
+}
+
+.suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.2);
+}
+
+.suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.suggestion-item:hover,
+.suggestion-item.is-active {
+    background: var(--primary-soft);
+}
+
+.suggestion-item mark {
+    background: #e0e7ff;
+    color: #312e81;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 0 1px;
+}
+
+.suggestion-nim {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.suggestion-empty {
+    padding: 9px 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Checklist di latihan.html */
+.checklist {
+    list-style: none;
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    transition: color 0.15s ease;
+}
+
+.rule-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.rule-item.ok {
+    color: var(--ok);
+    font-weight: 500;
+}
+
+.rule-item.ok .rule-dot {
+    background: #dcfce7;
+    color: var(--ok);
+}
+
+.rule-item.err {
+    color: var(--err);
+    font-weight: 500;
+}
+
+.rule-item.err .rule-dot {
+    background: #fee2e2;
+    color: var(--err);
+}
+
+/* Chips Uji Cepat di latihan.html */
+.chips-wrap {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chips-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: #334155;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.chip:hover {
+    border-color: #a5b4fc;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+/* Tautan Antar Halaman */
+.page-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.page-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .card { padding: 24px 20px; }
+    .control { font-size: 16px; }
+}

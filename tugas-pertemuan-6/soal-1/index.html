@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi Mahasiswa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <div class="container">
+            <section class="card" aria-labelledby="form-title">
+                <header class="card-header">
+                    <span class="badge">Registrasi Akademik</span>
+                    <h1 id="form-title">Form Registrasi Mahasiswa</h1>
+                    <p>Lengkapi data di bawah ini. Ketik huruf pada kolom nama untuk melihat rekomendasi otomatis.</p>
+                </header>
+
+                <form id="registrasi-form" novalidate>
+                    <!-- Nama Mahasiswa + Autocomplete -->
+                    <div class="field" id="field-nama">
+                        <label for="nama">Nama Mahasiswa</label>
+                        <div class="autocomplete" id="autocomplete-nama">
+                            <input
+                                type="text"
+                                id="nama"
+                                name="nama"
+                                class="control control-with-btn"
+                                placeholder="Contoh: ketik 'a', 'b', atau 'ra'..."
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="nama-suggestions"
+                                aria-haspopup="listbox"
+                            >
+                            <button type="button" id="clear-nama" class="clear-btn" aria-label="Hapus nama" hidden>&times;</button>
+                            <ul id="nama-suggestions" class="suggestions-list" role="listbox" hidden></ul>
+                        </div>
+                        <small class="error-msg" id="error-nama" aria-live="polite"></small>
+                    </div>
+
+                    <!-- NIM -->
+                    <div class="field" id="field-nim">
+                        <label for="nim">NIM</label>
+                        <input
+                            type="text"
+                            id="nim"
+                            name="nim"
+                            class="control"
+                            inputmode="numeric"
+                            placeholder="Otomatis terisi dari rekomendasi atau ketik manual"
+                            autocomplete="off"
+                        >
+                        <small class="error-msg" id="error-nim" aria-live="polite"></small>
+                    </div>
+
+                    <!-- Mata Kuliah -->
+                    <div class="field" id="field-matkul">
+                        <label for="matkul">Mata Kuliah</label>
+                        <select id="matkul" name="matkul" class="control control-select">
+                            <option value="" selected disabled>Pilih Mata Kuliah</option>
+                            <option value="Pemrograman Web">Pemrograman Web</option>
+                            <option value="Struktur Data">Struktur Data</option>
+                            <option value="Basis Data">Basis Data</option>
+                            <option value="Jaringan Komputer">Jaringan Komputer</option>
+                            <option value="Sistem Operasi">Sistem Operasi</option>
+                            <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                        </select>
+                        <small class="error-msg" id="error-matkul" aria-live="polite"></small>
+                    </div>
+
+                    <!-- Dosen -->
+                    <div class="field" id="field-dosen">
+                        <label for="dosen">Dosen Pengampu</label>
+                        <select id="dosen" name="dosen" class="control control-select">
+                            <option value="" selected disabled>Pilih Dosen Pengampu</option>
+                            <option value="Dr. Andi Wijaya, M.Kom.">Dr. Andi Wijaya, M.Kom.</option>
+                            <option value="Prof. Budi Hartono, Ph.D.">Prof. Budi Hartono, Ph.D.</option>
+                            <option value="Siti Rahmawati, S.Kom., M.T.">Siti Rahmawati, S.Kom., M.T.</option>
+                            <option value="Hendra Gunawan, M.Sc.">Hendra Gunawan, M.Sc.</option>
+                            <option value="Dewi Lestari, S.T., M.Kom.">Dewi Lestari, S.T., M.Kom.</option>
+                        </select>
+                        <small class="error-msg" id="error-dosen" aria-live="polite"></small>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Daftar Sekarang</button>
+                </form>
+            </section>
+
+            <!-- Daftar Registrasi (muncul setelah ada data yang dikirim) -->
+            <section id="hasil-section" class="result-card" aria-labelledby="hasil-title" hidden>
+                <div class="result-header">
+                    <h2 id="hasil-title">Riwayat Registrasi</h2>
+                    <span id="hasil-count" class="count-pill">0 data</span>
+                </div>
+                <ul id="hasil-list" class="result-list"></ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Notifikasi Sukses -->
+    <div id="modal-overlay" class="modal-overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+            </div>
+            <h2 id="modal-title">Registrasi Berhasil</h2>
+            <p class="modal-subtitle">Data pendaftaran mahasiswa telah tercatat.</p>
+            <dl id="modal-summary" class="summary-list"></dl>
+            <button type="button" id="modal-close" class="btn-submit">Oke</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

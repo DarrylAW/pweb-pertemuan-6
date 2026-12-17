@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Drop Down List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="card">
+        <h1>Dynamic Drop Down List</h1>
+        <p class="subtitle">Pilih jenis produk untuk menampilkan daftar merk yang sesuai.</p>
+
+        <div class="form-grid">
+            <div>
+                <label for="jenis">Jenis Produk</label>
+                <select id="jenis">
+                    <option value="">Pilih Jenis Produk</option>
+                    <option value="Desktop">Desktop</option>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Smartphone">Smartphone</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="merk">Merk</label>
+                <select id="merk" disabled>
+                    <option value="">Pilih Merk</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="hasil" class="hasil" hidden>
+            Pilihan Anda: <strong id="hasil-teks"></strong>
+        </p>
+    </main>
+</body>
+</html>

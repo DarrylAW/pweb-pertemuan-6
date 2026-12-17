@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Validasi Email</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="wrap">
+        <section class="card" aria-labelledby="demo-title">
+            <h1 id="demo-title">Demo Validasi Email</h1>
+            <p class="subtitle">Uji format email secara bertahap dengan regex <code>/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/</code>.</p>
+
+            <form id="demo-email-form" novalidate>
+                <div class="field" id="field-demo-email">
+                    <label for="demo-email">Alamat Email</label>
+                    <input
+                        type="email"
+                        id="demo-email"
+                        class="control"
+                        placeholder="Ketik email untuk diuji..."
+                        autocomplete="off"
+                    >
+                    <small class="msg" id="msg-demo-email" aria-live="polite"></small>
+                </div>
+
+                <button type="submit" class="btn-submit">Periksa</button>
+            </form>
+
+            <!-- Checklist Bertahap -->
+            <ul class="checklist" id="email-checklist" aria-label="Aturan validasi email">
+                <li class="rule-item" data-rule="notEmpty">
+                    <span class="rule-dot" aria-hidden="true">&bull;</span>
+                    <span>Tidak boleh kosong</span>
+                </li>
+                <li class="rule-item" data-rule="noSpace">
+                    <span class="rule-dot" aria-hidden="true">&bull;</span>
+                    <span>Tanpa spasi</span>
+                </li>
+                <li class="rule-item" data-rule="singleAt">
+                    <span class="rule-dot" aria-hidden="true">&bull;</span>
+                    <span>Mengandung tepat satu simbol <strong>@</strong></span>
+                </li>
+                <li class="rule-item" data-rule="validDomain">
+                    <span class="rule-dot" aria-hidden="true">&bull;</span>
+                    <span>Domain valid dengan TLD minimal 2 huruf</span>
+                </li>
+                <li class="rule-item" data-rule="matchesRegex">
+                    <span class="rule-dot" aria-hidden="true">&bull;</span>
+                    <span>Lolos pola regex email</span>
+                </li>
+            </ul>
+
+            <!-- Contoh Uji Cepat -->
+            <div class="chips-wrap">
+                <span class="chips-label">Coba cepat:</span>
+                <div class="chips">
+                    <button type="button" class="chip" data-email="budi@kampus.ac.id">budi@kampus.ac.id</button>
+                    <button type="button" class="chip" data-email="ada spasi@mail.com">ada spasi@mail.com</button>
+                    <button type="button" class="chip" data-email="dua@@mail.com">dua@@mail.com</button>
+                    <button type="button" class="chip" data-email="budi@mail.c">budi@mail.c</button>
+                </div>
+            </div>
+        </section>
+
+        <a class="page-link" href="index.html">&larr; Kembali ke Form Registrasi</a>
+    </main>
+</body>
+</html>
